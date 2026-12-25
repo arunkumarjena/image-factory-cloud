@@ -54,7 +54,12 @@ jobs:
         run: |
           kubectl apply -f src/kubernetes/vault/namespace.yaml
           kubectl apply -f src/kubernetes/vault/
-          kubectl wait --for=condition=Ready pod -l app=vault -n vault --timeout=120s
+          kubectl wait --for=condition=Ready pod -l app=vault -n vault --timeout=180s || {
+            echo "=== Vault pod not ready ==="
+            kubectl describe pod -l app=vault -n vault
+            kubectl logs -l app=vault -n vault --tail=50
+            exit 1
+          }
           kubectl port-forward -n vault svc/vault 8200:8200 &
 
       - name: Initialise and unseal Vault
