@@ -52,6 +52,7 @@ jobs:
 
       - name: Deploy Vault on kind
         run: |
+          kubectl apply -f src/kubernetes/vault/namespace.yaml
           kubectl apply -f src/kubernetes/vault/
           kubectl wait --for=condition=Ready pod -l app=vault -n vault --timeout=120s
           kubectl port-forward -n vault svc/vault 8200:8200 &
