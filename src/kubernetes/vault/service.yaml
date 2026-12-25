@@ -10,7 +10,7 @@ spec:
   selector:
     app: vault
   ports:
-  - port: 8200
-    targetPort: 8200
-    name: http
+    - port: 8200
+      targetPort: 8200
+      name: http
   type: ClusterIP

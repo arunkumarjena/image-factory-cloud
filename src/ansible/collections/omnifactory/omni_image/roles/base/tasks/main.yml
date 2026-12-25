@@ -59,8 +59,10 @@
     line: "{{ item.key }} {{ item.value }}"
     state: present
   loop:
-    - { key: "PermitRootLogin", value: "{{ base_ssh_root_login }}" }
-    - { key: "PasswordAuthentication", value: "{{ base_ssh_password_auth | ternary('yes', 'no') }}" }
+    - key: "PermitRootLogin"
+      value: "{{ base_ssh_root_login }}"
+    - key: "PasswordAuthentication"
+      value: "{{ base_ssh_password_auth | ternary('yes', 'no') }}"
   notify: Restart sshd
 
 - name: Ensure .ssh directory exists

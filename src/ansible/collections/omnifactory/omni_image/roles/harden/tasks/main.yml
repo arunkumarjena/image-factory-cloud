@@ -25,9 +25,12 @@
     state: present
     reload: true
   loop:
-    - { key: "net.ipv4.ip_forward", value: 0 }
-    - { key: "net.ipv4.conf.all.accept_redirects", value: 0 }
-    - { key: "net.ipv4.conf.all.send_redirects", value: 0 }
+    - key: "net.ipv4.ip_forward"
+      value: 0
+    - key: "net.ipv4.conf.all.accept_redirects"
+      value: 0
+    - key: "net.ipv4.conf.all.send_redirects"
+      value: 0
 
 - name: Ensure sshd uses protocol 2
   ansible.builtin.lineinfile:

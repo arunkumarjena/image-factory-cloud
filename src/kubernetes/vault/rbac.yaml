@@ -13,9 +13,19 @@ metadata:
   name: vault
   namespace: vault
 rules:
-- apiGroups: [""]
-  resources: ["pods", "pods/exec", "configmaps", "secrets"]
-  verbs: ["get", "list", "watch", "create", "update", "patch"]
+  - apiGroups: [""]
+    resources:
+      - pods
+      - pods/exec
+      - configmaps
+      - secrets
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
 
 ---
 
@@ -29,6 +39,6 @@ roleRef:
   kind: Role
   name: vault
 subjects:
-- kind: ServiceAccount
-  name: vault
-  namespace: vault
+  - kind: ServiceAccount
+    name: vault
+    namespace: vault
