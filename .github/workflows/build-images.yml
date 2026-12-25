@@ -30,6 +30,8 @@ jobs:
         run: |
           cd src/ansible/collections/omnifactory/omni_image
           ansible-galaxy collection install -r requirements.yml
+          mkdir -p ~/.ansible/collections/ansible_collections/omnifactory
+          ln -sfn "$(pwd)" ~/.ansible/collections/ansible_collections/omnifactory/omni_image
           ansible-lint .
 
       - name: Run yamllint
