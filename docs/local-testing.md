@@ -1,6 +1,6 @@
 # Local Testing (offline)
 
-You can validate the complete OmniOmniImage pipeline on a laptop with **Docker only** — no AWS/Azure/GCP account, no cloud credentials, and no external Kubernetes cluster.
+You can validate the complete OmniImage Factory pipeline on a laptop with **Docker only** — no AWS/Azure/GCP account, no cloud credentials, and no external Kubernetes cluster.
 
 ## What runs locally
 

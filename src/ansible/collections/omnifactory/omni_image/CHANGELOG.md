@@ -1,5 +1,5 @@
 ---
-# OmniOmniImage collection changelog
+# OmniImage Factory collection changelog
 
 ## 1.0.0
 

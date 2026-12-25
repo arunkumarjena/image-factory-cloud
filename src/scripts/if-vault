@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# if-vault - Vault helper for OmniOmniImage
+# if-vault - Vault helper for OmniImage Factory
 #
 # Initialises and unseals the local Vault instance running in docker compose.
 # Cloud-agnostic: no cloud secret manager dependency.

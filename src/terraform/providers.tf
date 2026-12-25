@@ -1,4 +1,4 @@
-# OmniOmniImage - Terraform providers
+# OmniImage Factory - Terraform providers
 #
 # Cloud-agnostic: enable ONLY the providers you need.
 # No provider is hard-coded. This keeps the project free of any vendor assumption.

@@ -1,4 +1,4 @@
-# OmniOmniImage - local offline stack
+# OmniImage Factory - local offline stack
 #
 # Starts:
 #   - kind (Kubernetes in Docker) running Vault

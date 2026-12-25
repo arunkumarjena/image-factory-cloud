@@ -1,4 +1,4 @@
-# OmniOmniImage - Amazon AMI builder (cloud example)
+# OmniImage Factory - Amazon AMI builder (cloud example)
 #
 # Requires AWS credentials. No AMI IDs or account IDs hard-coded; the source
 # AMI is resolved by owner + name filter at build time.

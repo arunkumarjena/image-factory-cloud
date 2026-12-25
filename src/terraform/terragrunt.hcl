@@ -1,4 +1,4 @@
-# OmniOmniImage - Terragrunt wrapper (optional)
+# OmniImage Factory - Terragrunt wrapper (optional)
 #
 # terragrunt.hcl lets you manage per-environment variable files.
 # Plain `terraform` works without this file.

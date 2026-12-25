@@ -1,5 +1,5 @@
 ---
-site_name: OmniOmniImage
+site_name: OmniImage Factory
 repo_name: your-org/omniimage-factory
 repo_url: https://github.com/your-org/omniimage-factory
 site_description: Cloud-agnostic image factory for AMI, VM, and Docker images using Ansible, Terraform, Packer, and Vault on Kubernetes.

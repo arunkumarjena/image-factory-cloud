@@ -1,4 +1,4 @@
-# OmniOmniImage - Amazon EC2 build instance (cloud example)
+# OmniImage Factory - Amazon EC2 build instance (cloud example)
 #
 # Requires AWS credentials: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION
 # No AWS account IDs or AMIs are hard-coded; the source AMI is looked up by owner/name.

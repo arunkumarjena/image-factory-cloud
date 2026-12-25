@@ -1,4 +1,4 @@
-# OmniOmniImage - shared Terraform variables
+# OmniImage Factory - shared Terraform variables
 #
 # These variables feed both cloud and local VM builds.
 # Packer and Ansible consume the same values for parity.

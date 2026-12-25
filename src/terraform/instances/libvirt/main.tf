@@ -1,4 +1,4 @@
-# OmniOmniImage - Libvirt local build VM
+# OmniImage Factory - Libvirt local build VM
 #
 # Offline, no cloud. Builds a local KVM/QEMU VM that Packer provisions
 # into a QCOW2 image. Requires libvirt + KVM on the host.

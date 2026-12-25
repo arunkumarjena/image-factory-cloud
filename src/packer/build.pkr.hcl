@@ -1,4 +1,4 @@
-# OmniOmniImage - common Packer build block
+# OmniImage Factory - common Packer build block
 #
 # Shared provisioner/post-processor overrides that every builder template can
 # reference via `build { ... }`. Kept minimal so templates stay explicit.

@@ -1,4 +1,4 @@
-# OmniOmniImage - AWS Terraform variables (example)
+# OmniImage Factory - AWS Terraform variables (example)
 #
 # Copy to terraform.tfvars and fill in your values. Never commit real values.
 # Requires AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY / AWS_REGION in environment.

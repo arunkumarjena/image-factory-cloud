@@ -1,4 +1,4 @@
-# OmniOmniImage - Terraform backend example
+# OmniImage Factory - Terraform backend example
 #
 # Copy this file to backend.tf and configure your preferred backend.
 # Local state (default) is fine for single-user offline development.

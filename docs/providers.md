@@ -1,6 +1,6 @@
 # Providers (Cloud & VM)
 
-OmniOmniImage is provider-pluggable. The same Ansible roles and Packer templates target public clouds **and** local hypervisors. You choose the target by selecting a Packer builder and a set of Terraform variables — no code changes required.
+OmniImage Factory is provider-pluggable. The same Ansible roles and Packer templates target public clouds **and** local hypervisors. You choose the target by selecting a Packer builder and a set of Terraform variables — no code changes required.
 
 ## Supported targets
 

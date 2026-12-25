@@ -1,4 +1,4 @@
-# OmniOmniImage - workspace
+# OmniImage Factory - workspace
 
 The `workspace/` directory is where **you** build products and collections on top
 of the framework. It is intentionally empty except for examples — add your own

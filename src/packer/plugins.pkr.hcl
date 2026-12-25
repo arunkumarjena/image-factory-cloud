@@ -1,4 +1,4 @@
-# OmniOmniImage - Packer plugins
+# OmniImage Factory - Packer plugins
 #
 # Declare only the builder plugins you use. Packer resolves them from the
 # Packer plugin registry (the Packer equivalent of Galaxy).

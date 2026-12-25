@@ -1,5 +1,5 @@
 ---
-# yamllint configuration for OmniOmniImage
+# yamllint configuration for OmniImage Factory
 extends: default
 rules:
   line-length:

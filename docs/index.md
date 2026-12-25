@@ -1,6 +1,6 @@
-# Welcome to OmniOmniImage
+# Welcome to OmniImage Factory
 
-**OmniOmniImage** is a vendor-neutral, cloud-agnostic framework for building machine images — **AMIs, VM images, and Docker images** — using **Ansible, Terraform, Packer, and Ansible Galaxy**.
+**OmniImage Factory** is a vendor-neutral, cloud-agnostic framework for building machine images — **AMIs, VM images, and Docker images** — using **Ansible, Terraform, Packer, and Ansible Galaxy**.
 
 It bundles a self-hosted **HashiCorp Vault on Kubernetes** so you can develop, test, and validate the entire image pipeline locally, without a cloud account or any cloud credentials.
 
@@ -13,7 +13,7 @@ Building golden images today usually means tying yourself to one cloud:
 - VM images require a hypervisor and different provisioning logic per platform
 - Secrets get scattered across cloud secret managers
 
-OmniOmniImage removes that lock-in. The same Ansible playbooks provision a public-cloud instance **or** a local Libvirt/VMware VM. Packer produces AMIs, Azure images, GCP images, QCOW2/VMDK, and OCI Docker images from one template model. Vault on Kubernetes centralises secrets and works offline on your laptop.
+OmniImage Factory removes that lock-in. The same Ansible playbooks provision a public-cloud instance **or** a local Libvirt/VMware VM. Packer produces AMIs, Azure images, GCP images, QCOW2/VMDK, and OCI Docker images from one template model. Vault on Kubernetes centralises secrets and works offline on your laptop.
 
 ## Core capabilities
 
@@ -75,4 +75,4 @@ docker compose up -d
 
 ---
 
-*OmniOmniImage is intentionally free of any vendor-specific branding, container registry, or infrastructure. It is designed to be open-source friendly and portable.*
+*OmniImage Factory is intentionally free of any vendor-specific branding, container registry, or infrastructure. It is designed to be open-source friendly and portable.*

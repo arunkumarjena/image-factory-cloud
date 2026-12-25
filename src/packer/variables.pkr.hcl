@@ -1,4 +1,4 @@
-# OmniOmniImage - Packer shared variables
+# OmniImage Factory - Packer shared variables
 #
 # Pass values with -var on the CLI or a .pkrvars.hcl file.
 # Secrets (vault_token) come from environment variables, never committed.

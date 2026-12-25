@@ -1,6 +1,6 @@
 # Example product: example-ubuntu
 
-A reference product showing how to build on top of the OmniOmniImage
+A reference product showing how to build on top of the OmniImage Factory
 framework.
 
 ## Files

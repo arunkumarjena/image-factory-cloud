@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# if-ansible - Ansible wrapper for OmniOmniImage
+# if-ansible - Ansible wrapper for OmniImage Factory
 #
 # Runs Ansible inside the builder container (or locally).
 # Cloud-agnostic roles: no cloud-specific facts.

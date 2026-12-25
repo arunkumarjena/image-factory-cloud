@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for contributing to OmniOmniImage. This project is intentionally **vendor-neutral and cloud-agnostic**. Please keep it that way.
+Thank you for contributing to OmniImage Factory. This project is intentionally **vendor-neutral and cloud-agnostic**. Please keep it that way.
 
 ## Ground rules
 

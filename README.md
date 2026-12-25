@@ -1,4 +1,4 @@
-# OmniOmniImage
+# OmniImage Factory
 
 Cloud-agnostic image factory for building **AMI, VM, and Docker images** using **Ansible, Terraform, Packer, and Galaxy**. Includes a self-hosted **HashiCorp Vault on Kubernetes** that can be tested locally without any cloud account.
 

@@ -1,6 +1,6 @@
 # Docker Images
 
-Docker (OCI) images are first-class artifacts in OmniOmniImage. They are built with the **same Packer + Ansible pipeline** used for AMI and VM images, so a single source of truth produces VM images, cloud images, and container images.
+Docker (OCI) images are first-class artifacts in OmniImage Factory. They are built with the **same Packer + Ansible pipeline** used for AMI and VM images, so a single source of truth produces VM images, cloud images, and container images.
 
 ## How it works
 

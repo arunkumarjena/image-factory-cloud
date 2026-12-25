@@ -1,4 +1,4 @@
-# OmniOmniImage - Terraform outputs
+# OmniImage Factory - Terraform outputs
 
 output "build_instance_id" {
   description = "ID of the build instance/VM"

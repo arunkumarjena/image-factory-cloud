@@ -1,8 +1,8 @@
 ---
 galaxy_info:
-  author: OmniOmniImage contributors
+  author: OmniImage Factory contributors
   description: Base role for image builds (users, SSH, packages, baseline config)
-  company: OmniOmniImage
+  company: OmniImage Factory
   license: MIT
   min_ansible_version: "2.16"
   platforms:

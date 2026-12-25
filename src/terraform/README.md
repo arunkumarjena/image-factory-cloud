@@ -1,6 +1,6 @@
-# OmniOmniImage - Terraform README
+# OmniImage Factory - Terraform README
 
-# Terraform in OmniOmniImage
+# Terraform in OmniImage Factory
 
 This directory provisions the **build targets** — temporary instances/VMs that
 Packer uses to create images. It is cloud-agnostic: enable only the providers

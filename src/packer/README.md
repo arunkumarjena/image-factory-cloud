@@ -1,4 +1,4 @@
-# Packer in OmniOmniImage
+# Packer in OmniImage Factory
 
 Packer builds **AMIs, VM images, and Docker images** from the same Ansible
 playbooks. It is cloud-agnostic: choose the builder plugin for your target.

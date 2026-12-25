@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# if-packer - Packer wrapper for OmniOmniImage
+# if-packer - Packer wrapper for OmniImage Factory
 #
 # Runs Packer inside the builder container (or locally if Packer is on PATH).
 # Cloud-agnostic: works with any Packer builder (aws, azure, gcp, qemu, docker, ...).

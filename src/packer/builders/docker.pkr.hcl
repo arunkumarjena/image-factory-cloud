@@ -1,4 +1,4 @@
-# OmniOmniImage - Docker / OCI image builder
+# OmniImage Factory - Docker / OCI image builder
 #
 # Builds a container image with Packer + Ansible. Same playbook as VM builds.
 #

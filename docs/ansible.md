@@ -1,6 +1,6 @@
 # Ansible
 
-OmniOmniImage provisions images with **Ansible**. Roles are distributed as the **`omnifactory.omni_image`** Ansible Galaxy collection and are intentionally provider-agnostic — the same playbook builds a public-cloud AMI and a local QCOW2/VMware image.
+OmniImage Factory provisions images with **Ansible**. Roles are distributed as the **`omnifactory.omni_image`** Ansible Galaxy collection and are intentionally provider-agnostic — the same playbook builds a public-cloud AMI and a local QCOW2/VMware image.
 
 ## Collection layout
 

@@ -1,4 +1,4 @@
-# OmniOmniImage - AGENTS.md
+# OmniImage Factory - AGENTS.md
 # Instructions for AI agents working on this repository
 
 ## Role

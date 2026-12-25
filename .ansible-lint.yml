@@ -1,9 +1,5 @@
 ---
-# Ansible lint configuration for OmniOmniImage
-roles_path:
-  - src/ansible/collections/
-collections_path:
-  - src/ansible/collections/
+# Ansible lint configuration for OmniImage Factory
 exclude_paths:
   - .molecule/
   - tests/molecule/**/converge.yml

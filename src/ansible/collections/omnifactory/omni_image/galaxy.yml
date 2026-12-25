@@ -4,7 +4,7 @@ namespace: omnifactory
 version: "1.0.0"
 readme: README.md
 authors:
-  - OmniOmniImage contributors
+  - OmniImage Factory contributors
 description: Cloud-agnostic Ansible roles for building AMI, VM, and Docker images.
 license:
   - MIT

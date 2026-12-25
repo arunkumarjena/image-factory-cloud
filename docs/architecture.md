@@ -1,6 +1,6 @@
 # Architecture
 
-OmniOmniImage is organised into four layers. The same code path builds public-cloud images (AMI, Azure, GCP, OpenStack) and local VM images (QCOW2, VMDK, OVA), plus Docker images.
+OmniImage Factory is organised into four layers. The same code path builds public-cloud images (AMI, Azure, GCP, OpenStack) and local VM images (QCOW2, VMDK, OVA), plus Docker images.
 
 ## Layer diagram
 

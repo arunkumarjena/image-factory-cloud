@@ -1,4 +1,4 @@
-# OmniOmniImage - QEMU / Libvirt local VM image (offline)
+# OmniImage Factory - QEMU / Libvirt local VM image (offline)
 #
 # Builds a QCOW2 image from an Ubuntu cloud image using QEMU.
 # No cloud account required.

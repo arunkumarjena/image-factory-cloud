@@ -1,6 +1,6 @@
 # Vault on Kubernetes
 
-OmniOmniImage includes a self-managed **HashiCorp Vault** running on Kubernetes. It is the single source of truth for secrets consumed during image builds (package repo credentials, SSH keys, join tokens, etc.). Because Vault runs in a local **kind** cluster by default, the entire pipeline can be validated offline with no cloud account.
+OmniImage Factory includes a self-managed **HashiCorp Vault** running on Kubernetes. It is the single source of truth for secrets consumed during image builds (package repo credentials, SSH keys, join tokens, etc.). Because Vault runs in a local **kind** cluster by default, the entire pipeline can be validated offline with no cloud account.
 
 ## Architecture
 

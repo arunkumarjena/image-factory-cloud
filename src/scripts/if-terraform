@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# if-terraform - Terraform wrapper for OmniOmniImage
+# if-terraform - Terraform wrapper for OmniImage Factory
 #
 # Runs Terraform inside the builder container (or locally).
 # Cloud-agnostic: enable only the providers you need in src/terraform/providers.tf.
