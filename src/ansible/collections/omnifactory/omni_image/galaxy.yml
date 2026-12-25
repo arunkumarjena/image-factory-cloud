@@ -16,7 +16,6 @@ tags:
   - infrastructure
   - security
 dependencies:
-  ansible.builtin: ">=2.16.0"
   ansible.posix: ">=1.5.0"
   community.general: ">=7.0.0"
   community.hashi_vault: ">=2.0.0"
