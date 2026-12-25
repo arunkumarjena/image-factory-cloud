@@ -1,0 +1,38 @@
+---
+# tasks file for omnifactory.omni_image.harden
+
+- name: Install firewall packages
+  ansible.builtin.package:
+    name:
+      - ufw
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Configure UFW (allow SSH only)
+  ansible.builtin.command: ufw allow OpenSSH
+  changed_when: false
+  when: ansible_os_family == "Debian"
+
+- name: Enable UFW
+  ansible.builtin.command: ufw --force enable
+  changed_when: false
+  when: ansible_os_family == "Debian"
+
+- name: Set sysctl hardening values
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    state: present
+    reload: true
+  loop:
+    - { key: "net.ipv4.ip_forward", value: 0 }
+    - { key: "net.ipv4.conf.all.accept_redirects", value: 0 }
+    - { key: "net.ipv4.conf.all.send_redirects", value: 0 }
+
+- name: Ensure sshd uses protocol 2
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "^Protocol"
+    line: "Protocol 2"
+    state: present
+  notify: Restart sshd

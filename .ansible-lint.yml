@@ -1,0 +1,14 @@
+---
+# Ansible lint configuration for OmniOmniImage
+roles_path:
+  - src/ansible/collections/
+collections_path:
+  - src/ansible/collections/
+exclude_paths:
+  - .molecule/
+  - tests/molecule/**/converge.yml
+skip_list:
+  - experimental
+  - ansible-runtime
+use_default_rules: true
+warn_list: []

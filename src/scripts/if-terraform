@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# if-terraform - Terraform wrapper for OmniOmniImage
+#
+# Runs Terraform inside the builder container (or locally).
+# Cloud-agnostic: enable only the providers you need in src/terraform/providers.tf.
+#
+# Usage:
+#   ./src/scripts/if-terraform init
+#   ./src/scripts/if-terraform apply -var-file=...
+#   ./src/scripts/if-terraform plan
+#   ./src/scripts/if-terraform destroy
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+TF_DIR="${PROJECT_ROOT}/src/terraform"
+
+terraform_available() {
+  command -v terraform >/dev/null 2>&1
+}
+
+compose_available() {
+  command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1
+}
+
+run_in_builder() {
+  docker compose -f "${PROJECT_ROOT}/docker-compose.yml" \
+    exec -T -w /workspace/src/terraform builder terraform "$@"
+}
+
+run_local() {
+  (cd "${TF_DIR}" && terraform "$@")
+}
+
+case "${1:-}" in
+  init|plan|apply|destroy|fmt|validate|output)
+    shift
+    if terraform_available; then
+      run_local "$@"
+    elif compose_available; then
+      run_in_builder "$@"
+    else
+      echo "Error: neither terraform nor docker compose is available." >&2
+      exit 1
+    fi
+    ;;
+  *)
+    echo "Usage: $0 {init|plan|apply|destroy|fmt|validate|output} [args...]" >&2
+    exit 1
+    ;;
+esac

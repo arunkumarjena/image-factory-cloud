@@ -1,0 +1,32 @@
+---
+# tasks file for omnifactory.omni_image.vault
+
+- name: Install Vault package
+  ansible.builtin.package:
+    name: vault
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Ensure Vault config directory
+  ansible.builtin.file:
+    path: /etc/vault
+    owner: root
+    group: root
+    mode: "0755"
+    state: directory
+
+- name: Configure Vault agent client
+  ansible.builtin.template:
+    src: vault.hcl.j2
+    dest: /etc/vault/vault.hcl
+    owner: root
+    group: root
+    mode: "0644"
+  vars:
+    vault_addr: "{{ base_vault_addr }}"
+
+- name: Enable Vault agent service
+  ansible.builtin.service:
+    name: vault
+    state: started
+    enabled: true

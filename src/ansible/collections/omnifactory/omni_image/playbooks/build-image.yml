@@ -1,0 +1,20 @@
+---
+# playbook invoked by Packer to provision a build target (VM, cloud instance, container)
+#
+# Cloud-agnostic: no provider-specific tasks.
+
+- name: Build image
+  hosts: all
+  become: true
+  vars:
+    admin_user: "{{ admin_user | default('omniimage') }}"
+    vault_addr: "{{ vault_addr | default('http://localhost:8200') }}"
+    vault_token: "{{ vault_token | default('') }}"
+
+  roles:
+    - role: omnifactory.omni_image.base
+      base_admin_user: "{{ admin_user }}"
+      base_vault_addr: "{{ vault_addr }}"
+      base_vault_token: "{{ vault_token }}"
+    - role: omnifactory.omni_image.harden
+    - role: omnifactory.omni_image.firstboot

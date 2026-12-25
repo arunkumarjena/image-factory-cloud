@@ -1,0 +1,115 @@
+#!/usr/bin/env bash
+# if-vault - Vault helper for OmniOmniImage
+#
+# Initialises and unseals the local Vault instance running in docker compose.
+# Cloud-agnostic: no cloud secret manager dependency.
+#
+# Works with both dev mode (pre-initialized, root token = VAULT_TOKEN) and
+# operator init flow (sealed, requires unseal keys).
+#
+# Usage:
+#   ./src/scripts/if-vault init
+#   ./src/scripts/if-vault unseal
+#   ./src/scripts/if-vault status
+#   ./src/scripts/if-vault login
+#   ./src/scripts/if-vault kv [args...]
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+VAULT_DIR="${PROJECT_ROOT}/.vault"
+VAULT_ADDR="${VAULT_ADDR:-http://localhost:8200}"
+VAULT_TOKEN="${VAULT_TOKEN:-root}"
+
+mkdir -p "${VAULT_DIR}"
+
+vault_cmd() {
+  if command -v vault >/dev/null 2>&1; then
+    VAULT_ADDR="${VAULT_ADDR}" VAULT_TOKEN="${VAULT_TOKEN}" vault "$@"
+  else
+    docker compose -f "${PROJECT_ROOT}/docker-compose.yml" \
+      exec -T -e VAULT_ADDR="${VAULT_ADDR}" -e VAULT_TOKEN="${VAULT_TOKEN}" \
+      vault vault "$@"
+  fi
+}
+
+vault_initialized() {
+  vault_cmd status >/dev/null 2>&1
+}
+
+case "${1:-}" in
+  init)
+    if [ -f "${VAULT_DIR}/root-token" ]; then
+      echo "Vault already initialised. Root token in ${VAULT_DIR}/root-token"
+      exit 0
+    fi
+
+    echo "Checking Vault at ${VAULT_ADDR} ..."
+    if ! vault_initialized; then
+      echo "Error: could not reach Vault. Is docker compose up?" >&2
+      exit 1
+    fi
+
+    # Determine init state from 'vault status' (Initialized: true/false).
+    init_state="$(vault_cmd status 2>/dev/null | awk '/Initialized/{print $2}')"
+
+    if [ "${init_state}" = "true" ]; then
+      # Already initialized (e.g. dev mode). Record the root token.
+      echo "Vault is already initialized. Recording root token."
+      echo "${VAULT_TOKEN}" > "${VAULT_DIR}/root-token"
+      echo "Root token written to ${VAULT_DIR}/root-token"
+      sealed="$(vault_cmd status 2>/dev/null | awk '/Sealed/{print $2}')"
+      echo "Seal status: ${sealed}"
+    else
+      echo "Initialising Vault via 'operator init' ..."
+      operator_init="$(vault_cmd operator init -format=json)"
+      echo "${operator_init}" | python3 -c "
+import sys,json
+d=json.load(sys.stdin)
+open('${VAULT_DIR}/root-token','w').write(d['root_token'])
+open('${VAULT_DIR}/unseal-keys','w').write('\n'.join(d['unseal_keys_b64']))
+print('Root token written to ${VAULT_DIR}/root-token')
+print('Unseal keys written to ${VAULT_DIR}/unseal-keys')
+"
+    fi
+    ;;
+  unseal)
+    if ! vault_initialized; then
+      echo "Error: could not reach Vault. Is docker compose up?" >&2
+      exit 1
+    fi
+
+    sealed="$(vault_cmd status 2>/dev/null | awk '/Sealed/{print $2}')"
+    if [ "${sealed}" = "false" ]; then
+      echo "Vault is already unsealed."
+      exit 0
+    fi
+
+    if [ ! -f "${VAULT_DIR}/unseal-keys" ]; then
+      echo "Error: Vault is sealed but no unseal keys found." >&2
+      echo "In dev mode Vault starts unsealed; check VAULT_TOKEN." >&2
+      exit 1
+    fi
+
+    echo "Unsealing Vault ..."
+    while IFS= read -r key; do
+      [ -n "${key}" ] && vault_cmd operator unseal "${key}" >/dev/null
+    done < "${VAULT_DIR}/unseal-keys"
+    echo "Vault unsealed."
+    ;;
+  status)
+    vault_cmd status
+    ;;
+  login)
+    vault_cmd login "${VAULT_TOKEN}"
+    ;;
+  kv)
+    shift
+    vault_cmd kv "$@"
+    ;;
+  *)
+    echo "Usage: $0 {init|unseal|status|login|kv [args...]}" >&2
+    exit 1
+    ;;
+esac

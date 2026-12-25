@@ -1,0 +1,14 @@
+---
+# playbook to configure the Vault client inside a built image
+# Runs at first boot or as part of image customisation.
+
+- name: Configure Vault client
+  hosts: all
+  become: true
+  vars:
+    vault_addr: "{{ vault_addr | default('http://localhost:8200') }}"
+    vault_token: "{{ vault_token | default('') }}"
+
+  roles:
+    - role: omnifactory.omni_image.vault
+      vault_addr: "{{ vault_addr }}"

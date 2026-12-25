@@ -1,0 +1,13 @@
+---
+# Product-specific playbook for example-ubuntu.
+# Runs on top of the framework base role.
+# Cloud-agnostic: no provider-specific tasks.
+
+- name: Build example-ubuntu image
+  hosts: all
+  become: true
+  roles:
+    - role: omnifactory.omni_image.base
+      base_admin_user: "omniimage"
+    - role: omnifactory.omni_image.harden
+    - role: omnifactory.omni_image.docker

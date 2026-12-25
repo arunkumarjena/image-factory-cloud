@@ -1,0 +1,14 @@
+---
+galaxy_info:
+  author: OmniOmniImage contributors
+  description: Docker engine and daemon configuration
+  company: OmniOmniImage
+  license: MIT
+  min_ansible_version: "2.16"
+  galaxy_tags:
+    - cloud
+    - linux
+    - tools
+
+dependencies: []
+...

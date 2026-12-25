@@ -1,0 +1,29 @@
+ui = true
+
+# Cloud-agnostic Vault agent config. Address comes from Ansible variable.
+listener "tcp" {
+  address     = "127.0.0.1:8200"
+  tls_disable = true
+}
+
+storage "file" {
+  path = "/etc/vault/data"
+}
+
+auto_auth {
+  method "file" {
+    path = "/etc/vault/.vault-token"
+    config {
+      rename_to = ".vault-token"
+      remove_after_auth = false
+    }
+  }
+}
+
+cache {
+  use_auto_auth_token = true
+}
+
+vault {
+  address = "{{ vault_addr }}"
+}

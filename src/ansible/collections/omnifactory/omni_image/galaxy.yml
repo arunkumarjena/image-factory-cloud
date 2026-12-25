@@ -1,0 +1,23 @@
+---
+name: omni_image
+namespace: omnifactory
+version: "1.0.0"
+readme: README.md
+authors:
+  - OmniOmniImage contributors
+description: Cloud-agnostic Ansible roles for building AMI, VM, and Docker images.
+license:
+  - MIT
+issue_tracker_url: https://github.com/arunkumarjena/omniimage-factory/issues
+repository: https://github.com/arunkumarjena/omniimage-factory
+tags:
+  - cloud
+  - linux
+  - tools
+  - infrastructure
+  - security
+dependencies:
+  ansible.builtin: ">=2.16.0"
+  ansible.posix: ">=1.5.0"
+  community.general: ">=7.0.0"
+  community.hashi_vault: ">=2.0.0"

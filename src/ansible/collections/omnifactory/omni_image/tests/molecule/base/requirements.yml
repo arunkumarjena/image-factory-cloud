@@ -1,0 +1,5 @@
+---
+collections:
+  - omnifactory.omni_image
+  - ansible.builtin
+  - community.general

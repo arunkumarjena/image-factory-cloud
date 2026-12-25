@@ -1,0 +1,14 @@
+---
+- name: Converge base role
+  hosts: all
+  become: true
+  collections:
+    - omnifactory.omni_image
+    - ansible.builtin
+    - community.general
+  tasks:
+    - include_role:
+        name: base
+      vars:
+        base_admin_user: "omniimage"
+        base_vault_token: ""

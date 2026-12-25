@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# if-ansible - Ansible wrapper for OmniOmniImage
+#
+# Runs Ansible inside the builder container (or locally).
+# Cloud-agnostic roles: no cloud-specific facts.
+#
+# Usage:
+#   ./src/scripts/if-ansible-playbook <playbook.yml>
+#   ./src/scripts/if-ansible-galaxy install -r requirements.yml
+#   ./src/scripts/if-ansible-lint
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+ANSIBLE_DIR="${PROJECT_ROOT}/src/ansible"
+
+ansible_available() {
+  command -v ansible-playbook >/dev/null 2>&1
+}
+
+compose_available() {
+  command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1
+}
+
+run_in_builder() {
+  docker compose -f "${PROJECT_ROOT}/docker-compose.yml" \
+    exec -T -w /workspace/src/ansible builder "$@"
+}
+
+run_local() {
+  (cd "${ANSIBLE_DIR}" && "$@")
+}
+
+subcmd="${1:-}"
+shift || true
+
+case "${subcmd}" in
+  playbook)
+    if ansible_available; then
+      run_local ansible-playbook "$@"
+    elif compose_available; then
+      run_in_builder ansible-playbook "$@"
+    else
+      echo "Error: neither ansible-playbook nor docker compose is available." >&2
+      exit 1
+    fi
+    ;;
+  galaxy)
+    if ansible_available; then
+      run_local ansible-galaxy "$@"
+    elif compose_available; then
+      run_in_builder ansible-galaxy "$@"
+    else
+      echo "Error: neither ansible-galaxy nor docker compose is available." >&2
+      exit 1
+    fi
+    ;;
+  lint)
+    if ansible_available; then
+      run_local ansible-lint "$@"
+    elif compose_available; then
+      run_in_builder ansible-lint "$@"
+    else
+      echo "Error: neither ansible-lint nor docker compose is available." >&2
+      exit 1
+    fi
+    ;;
+  molecule)
+    if ansible_available; then
+      run_local molecule "$@"
+    elif compose_available; then
+      run_in_builder molecule "$@"
+    else
+      echo "Error: neither molecule nor docker compose is available." >&2
+      exit 1
+    fi
+    ;;
+  *)
+    echo "Usage: $0 {playbook|galaxy|lint|molecule} [args...]" >&2
+    exit 1
+    ;;
+esac

@@ -1,0 +1,14 @@
+---
+galaxy_info:
+  author: OmniOmniImage contributors
+  description: HashiCorp Vault client / agent configuration
+  company: OmniOmniImage
+  license: MIT
+  min_ansible_version: "2.16"
+  galaxy_tags:
+    - cloud
+    - linux
+    - security
+
+dependencies: []
+...

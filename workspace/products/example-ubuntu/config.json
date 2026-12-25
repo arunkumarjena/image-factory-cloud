@@ -1,0 +1,16 @@
+{
+  "name": "example-ubuntu",
+  "description": "Example product: Ubuntu 24.04 image",
+  "os": "ubuntu-24.04",
+  "admin_user": "omniimage",
+  "image_tag": "localhost:5000/example-ubuntu:latest",
+  "vault_addr": "http://localhost:8200",
+  "builder": "qemu",
+  "instance_type": "t3.medium",
+  "region": "us-east-1",
+  "build_disk_size_gb": 20,
+  "roles": [
+    "omnifactory.omni_image.base",
+    "omnifactory.omni_image.harden"
+  ]
+}

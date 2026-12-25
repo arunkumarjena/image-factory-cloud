@@ -1,0 +1,91 @@
+# OmniOmniImage - local offline stack
+#
+# Starts:
+#   - kind (Kubernetes in Docker) running Vault
+#   - Vault (HashiCorp) on localhost:8200
+#   - local OCI registry on localhost:5000
+#   - builder container (terraform, packer, ansible, kubectl)
+#
+# Usage:
+#   docker compose up -d
+#   ./src/scripts/if-vault init
+#   ./src/scripts/if-vault unseal
+#
+# All services are intentionally vendor-neutral. No cloud credentials required.
+
+services:
+  # MkDocs documentation server
+  mkdocs:
+    image: squidfunk/mkdocs-material:9.5
+    container_name: if-mkdocs
+    tty: true
+    working_dir: /workspace
+    volumes:
+      - .:/workspace:rw
+    ports:
+      - "8000:8000"
+    command: ["serve", "-a", "0.0.0.0:8000"]
+
+  # Local OCI registry for Docker image builds and tests
+  registry:
+    image: registry:2.8
+    container_name: if-registry
+    ports:
+      - "5000:5000"
+    volumes:
+      - registry-data:/var/lib/registry
+    restart: unless-stopped
+
+  # kind control-plane node running inside Docker
+  kind:
+    image: kindest/node:v1.31.0
+    container_name: if-kind
+    privileged: true
+    ports:
+      - "6443:6443"
+    volumes:
+      - kind-data:/var/lib/kind
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    command: ["sh", "-c", "sleep infinity"]
+
+  # Vault running on the kind cluster (bootstrapped by if-vault init)
+  vault:
+    image: hashicorp/vault:1.15
+    container_name: if-vault
+    ports:
+      - "8200:8200"
+    volumes:
+      - vault-data:/vault/file
+    environment:
+      - VAULT_ADDR=http://0.0.0.0:8200
+      - VAULT_API_ADDR=http://0.0.0.0:8200
+    cap_add:
+      - IPC_LOCK
+    restart: unless-stopped
+    command: ["vault", "server", "-dev", "-dev-listen-address=0.0.0.0:8200", "-dev-root-token-id=root"]
+
+  # Builder: image-building toolchain (runs Packer, Terraform, Ansible, kubectl)
+  builder:
+    image: hashicorp/terraform:1.9
+    container_name: if-builder
+    tty: true
+    user: "${CURRENT_UID:-1000}:${CURRENT_GID:-1000}"
+    working_dir: /workspace
+    volumes:
+      - .:/workspace:rw
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - VAULT_ADDR=http://vault:8200
+      - VAULT_TOKEN=root
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - HOME=/root
+    depends_on:
+      vault:
+        condition: service_started
+    command: ["sh", "-c", "sleep infinity"]
+
+volumes:
+  registry-data:
+  kind-data:
+  vault-data:

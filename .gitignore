@@ -1,0 +1,59 @@
+# OmniOmniImage - gitignore
+
+# Build artifacts
+build/
+dist/
+*.tar.gz
+*.qcow2
+*.vmdk
+*.ova
+*.ami
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+terraform.tfplan
+.terraform.lock.hcl
+
+# Packer
+packer_cache/
+manifest.json
+.builder-output
+
+# Ansible
+.ansible/
+.retry
+*.retry
+
+# Molecule
+.molecule/
+
+# Vault
+.vault/
+*.hcl.backup
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Env / secrets (never commit real secrets)
+.env
+.env.local
+*.secret
+secrets/
+
+# Kubernetes
+kubeconfig

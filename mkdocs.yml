@@ -1,0 +1,63 @@
+---
+site_name: OmniOmniImage
+repo_name: your-org/omniimage-factory
+repo_url: https://github.com/your-org/omniimage-factory
+site_description: Cloud-agnostic image factory for AMI, VM, and Docker images using Ansible, Terraform, Packer, and Vault on Kubernetes.
+
+nav:
+- index.md
+- Getting Started: getting-started.md
+- Architecture: architecture.md
+- Providers (Cloud & VM): providers.md
+- Vault on Kubernetes: vault-kubernetes.md
+- Docker Images: docker-images.md
+- Ansible: ansible.md
+- Terraform: terraform.md
+- Packer: packer.md
+- Local Testing (offline): local-testing.md
+- Contributing: contributing.md
+
+theme:
+  name: material
+  palette:
+  - media: "(prefers-color-scheme: light)"
+    scheme: default
+    primary: indigo
+    accent: indigo
+  - media: "(prefers-color-scheme: dark)"
+    scheme: slate
+    primary: indigo
+    accent: indigo
+  features:
+  - navigation.tabs
+  - navigation.tabs.sticky
+  - navigation.tracking
+  - toc.integrate
+  - content.code.annotate
+  - content.code.copy
+
+markdown_extensions:
+- admonition
+- pymdownx.details
+- pymdownx.superfences:
+    custom_fences:
+    - name: mermaid
+      class: mermaid
+      format: !!python/name:pymdownx.superfences.fence_code_format
+- pymdownx.tabbed:
+    alternate_style: true
+- attr_list
+- pymdownx.emoji:
+    emoji_index: !!python/name:material.extensions.emoji.twemoji
+- pymdownx.tasklist:
+    custom_checkbox: true
+- toc:
+    permalink: true
+    toc_depth: 2
+
+plugins:
+- search
+
+extra:
+  version:
+    provider: mike

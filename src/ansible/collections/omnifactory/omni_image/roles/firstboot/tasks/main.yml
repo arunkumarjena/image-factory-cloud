@@ -1,0 +1,11 @@
+---
+# tasks file for omnifactory.omni_image.firstboot
+
+- name: Write first-boot marker
+  ansible.builtin.copy:
+    dest: /etc/omniimage/firstboot-complete
+    content: "completed at {{ ansible_date_time.iso8601 | default('unknown') }}\n"
+    owner: root
+    group: root
+    mode: "0644"
+  when: ansible_date_time.iso8601 is defined

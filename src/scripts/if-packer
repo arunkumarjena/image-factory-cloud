@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# if-packer - Packer wrapper for OmniOmniImage
+#
+# Runs Packer inside the builder container (or locally if Packer is on PATH).
+# Cloud-agnostic: works with any Packer builder (aws, azure, gcp, qemu, docker, ...).
+#
+# Usage:
+#   ./src/scripts/if-packer build <template.pkr.hcl> [packer args...]
+#   ./src/scripts/if-packer fmt <template.pkr.hcl>
+#   ./src/scripts/if-packer init <plugins.pkr.hcl>
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+PACKER_TEMPLATE="${2:-}"
+
+packer_available() {
+  command -v packer >/dev/null 2>&1
+}
+
+compose_available() {
+  command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1
+}
+
+run_in_builder() {
+  docker compose -f "${PROJECT_ROOT}/docker-compose.yml" \
+    exec -T builder packer "$@"
+}
+
+run_local() {
+  packer "$@"
+}
+
+case "${1:-}" in
+  build)
+    if [ -z "${PACKER_TEMPLATE}" ]; then
+      echo "Usage: $0 build <template.pkr.hcl> [packer args...]" >&2
+      exit 1
+    fi
+    shift 2
+    if packer_available; then
+      run_local build "${PACKER_TEMPLATE}" "$@"
+    elif compose_available; then
+      run_in_builder build "${PACKER_TEMPLATE}" "$@"
+    else
+      echo "Error: neither packer nor docker compose is available." >&2
+      exit 1
+    fi
+    ;;
+  fmt)
+    shift
+    if packer_available; then
+      run_local fmt "$@"
+    elif compose_available; then
+      run_in_builder fmt "$@"
+    else
+      echo "Error: neither packer nor docker compose is available." >&2
+      exit 1
+    fi
+    ;;
+  init)
+    shift
+    if packer_available; then
+      run_local init "$@"
+    elif compose_available; then
+      run_in_builder init "$@"
+    else
+      echo "Error: neither packer nor docker compose is available." >&2
+      exit 1
+    fi
+    ;;
+  *)
+    echo "Usage: $0 {build|fmt|init} [args...]" >&2
+    exit 1
+    ;;
+esac

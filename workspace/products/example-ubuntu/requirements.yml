@@ -1,0 +1,4 @@
+---
+collections:
+  - name: omnifactory.omni_image
+    version: ">=1.0.0"

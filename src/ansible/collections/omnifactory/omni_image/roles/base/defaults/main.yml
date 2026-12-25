@@ -1,0 +1,32 @@
+---
+# defaults file for omnifactory.omni_image.base
+
+base_admin_user: "omniimage"
+base_admin_groups:
+  - "sudo"
+  - "docker"
+base_timezone: "UTC"
+base_locale: "C.UTF-8"
+base_hostname: "omniimage"
+
+# Packages are distro-agnostic via ansible.builtin.package facts
+base_packages_common:
+  - "curl"
+  - "ca-certificates"
+  - "gnupg"
+  - "vim"
+  - "tmux"
+  - "git"
+
+base_packages_ubuntu: []
+base_packages_debian: []
+base_packages_el: []
+base_packages_alpine: []
+
+base_disable_root_password: true
+base_ssh_root_login: "prohibit-password"
+base_ssh_password_auth: false
+
+# Vault connection (set via environment / Packer extra_vars)
+base_vault_addr: "{{ lookup('env', 'VAULT_ADDR') | default('http://localhost:8200') }}"
+base_vault_token: "{{ lookup('env', 'VAULT_TOKEN') | default('') }}"
