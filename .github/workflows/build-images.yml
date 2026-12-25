@@ -62,6 +62,7 @@ jobs:
           sleep 5
           ./src/scripts/if-vault init
           ./src/scripts/if-vault unseal
+          echo "VAULT_TOKEN=$(cat .vault/root-token)" >> $GITHUB_ENV
 
       - name: Run Molecule tests (offline, Docker instances)
         run: |
