@@ -8,7 +8,6 @@ authors:
 description: Cloud-agnostic Ansible roles for building AMI, VM, and Docker images.
 license:
   - MIT
-issue_tracker_url: https://github.com/arunkumarjena/omniimage-factory/issues
 repository: https://github.com/arunkumarjena/omniimage-factory
 tags:
   - cloud
