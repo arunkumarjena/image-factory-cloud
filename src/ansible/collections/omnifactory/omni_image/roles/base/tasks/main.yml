@@ -6,7 +6,7 @@
     name: "{{ base_hostname }}"
 
 - name: Set timezone
-  ansible.builtin.timezone:
+  community.general.timezone:
     name: "{{ base_timezone }}"
 
 - name: Create admin group
@@ -60,7 +60,7 @@
     state: present
   loop:
     - { key: "PermitRootLogin", value: "{{ base_ssh_root_login }}" }
-    - { key: "PasswordAuthentication", value: "{{ base_ssh_password_auth | ternary('yes','no') }}" }
+    - { key: "PasswordAuthentication", value: "{{ base_ssh_password_auth | ternary('yes', 'no') }}" }
   notify: Restart sshd
 
 - name: Ensure .ssh directory exists
