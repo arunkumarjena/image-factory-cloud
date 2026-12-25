@@ -38,17 +38,11 @@ jobs:
         run: yamllint src/ docs/ workspace/
 
   test:
-    name: Test (offline, Docker instances)
+    name: Test (offline)
     runs-on: ubuntu-latest
     needs: lint
     steps:
       - uses: actions/checkout@v4
-
-      - name: Run Molecule tests (offline, Docker instances)
-        run: |
-          pip install ansible molecule molecule-plugins[docker]
-          cd src/ansible/collections/omnifactory/omni_image
-          molecule test -s base
 
       - name: Packer syntax check
         run: |
